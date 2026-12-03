@@ -2,14 +2,11 @@
 
 > **Căn cứ đề bài:** Mục 5.2 (Task 3.2 - 1.0 điểm) & Mục 7.3, 8.1 trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](DE_BAI_ASSIGNMENT_2_GOC.md).  
 > **Dự án:** Hệ thống đặt đồ uống không dùng tiền mặt BrewLite (Cashless Coffee Ordering System).  
-> **Căn cứ chỉ đạo giảng viên:** Triển khai trên máy chủ đám mây AWS EC2 Ubuntu, phân định 3 ranh giới môi trường (Local $\rightarrow$ CI $\rightarrow$ Production), cấu hình Nginx Reverse Proxy, SSL HTTPS và CSDL bền vững.  
-> **Sơ đồ UML Deployment:** [`docs/diagrams/deployment/deployment-diagram.png`](diagrams/deployment/deployment-diagram.png)
+> **Căn cứ triển khai:** Triển khai trên máy chủ đám mây AWS EC2 Ubuntu, phân định 3 ranh giới môi trường (Local $\rightarrow$ CI $\rightarrow$ Production), cấu hình Nginx Reverse Proxy, SSL HTTPS và CSDL bền vững.
 
 ---
 
-## 1. SƠ ĐỒ TRIỂN KHAI TỔNG THỂ (UML DEPLOYMENT DIAGRAM)
-
-![UML Deployment Diagram](diagrams/deployment/deployment-diagram.png)
+## 1. KIẾN TRÚC TRIỂN KHAI TỔNG THỂ
 
 ### Ranh giới kiến trúc & Tuyến giao tiếp:
 * **Thiết bị người dùng (Client Tier):** Smartphone / Laptop truy cập qua trình duyệt Web Browser hoặc PWA giao tiếp mã hóa toàn diện qua **HTTPS (Cổng 443)**.

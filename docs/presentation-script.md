@@ -20,21 +20,19 @@
 
 ---
 
-## Phần 2: Mô hình hóa UML & Kiến trúc hệ thống (1.5 phút)
+## Phần 2: Kiến trúc hệ thống & Công nghệ (1.5 phút)
 
 > **Lời thoại gợi ý:**  
-> *"Từ bộ yêu cầu trên, nhóm em đã mô hình hóa đầy đủ 4 sơ đồ UML và thiết kế kiến trúc Modular Monolith tách rõ Frontend, Backend và Database."*
+> *"Hệ thống được thiết kế theo kiến trúc Modular Monolith tách rõ Frontend Next.js, Backend NestJS REST API và cơ sở dữ liệu PostgreSQL."*
 
 **Nội dung cần nêu:**
-1. **Mô hình hóa UML (Task 2):**
-   - **Use Case Diagram:** Bao quát các tác nhân Khách hàng, Barista/Staff, Quản lý, Cổng thanh toán.
-   - **Activity Diagram (`docs/diagrams/activity/`):** Có Swimlane, Fork/Join cho luồng đặt hàng & thanh toán.
-   - **Sequence Diagram (`docs/diagrams/sequence/`):** 5 lifelines, có `alt/opt/loop` và cơ chế Idempotent Payment.
-   - **Class Diagram (`docs/diagrams/class/`):** 7 lớp Domain chính, Multiplicity và Enum trạng thái.
-2. **Kiến trúc & Công nghệ (Task 3 — `docs/architecture/architecture-description.md`):**
-   - **Frontend:** Next.js 19 (App Router, TypeScript, TailwindCSS v4, Zustand, hỗ trợ PWA qua `/manifest.webmanifest`).
+1. **Kiến trúc & Công nghệ:**
+   - **Frontend:** Next.js 16 (App Router, React 19, TypeScript, TailwindCSS v4, Zustand, hỗ trợ PWA qua `/manifest.webmanifest`).
    - **Backend:** NestJS REST API (Swagger tại `/api`, Passport JWT, `class-validator`).
-   - **Database:** PostgreSQL 16 + Prisma ORM (`User`, `Category`, `Product`, `SizeOption`, `Topping`, `Order`, `OrderItem`, `Payment`, `Voucher`).
+   - **Database:** PostgreSQL 16 + Prisma ORM (`User`, `ProductCategory`, `Product`, `SizeOption`, `Topping`, `Order`, `OrderItem`, `Payment`, `Voucher`).
+2. **Luồng nghiệp vụ & Trạng thái đơn hàng:**
+   - Luồng chính từ duyệt Menu $\rightarrow$ chọn Size/Topping $\rightarrow$ Giỏ hàng $\rightarrow$ Đăng nhập JWT $\rightarrow$ Thanh toán không tiền mặt $\rightarrow$ Xác nhận đơn.
+   - Máy trạng thái đơn hàng (`Order State Machine`): `PENDING` $\rightarrow$ `PAID` $\rightarrow$ `PREPARING` $\rightarrow$ `READY` $\rightarrow$ `COMPLETED` (kèm nhánh `PAYMENT_FAILED` và `CANCELLED`).
 
 ---
 

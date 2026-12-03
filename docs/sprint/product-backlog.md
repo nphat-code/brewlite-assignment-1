@@ -46,20 +46,19 @@ Product Backlog của BrewLite được quản lý theo mô hình Agile Scrum, t
 
 ---
 
-## 3. ÁNH XẠ HẠNG MỤC BACKLOG VỚI SƠ ĐỒ UML & TIÊU CHÍ CHẤP NHẬN
+## 3. ÁNH XẠ HẠNG MỤC BACKLOG VỚI USER STORY & TIÊU CHÍ CHẤP NHẬN
 
-Mọi hạng mục trong Product Backlog được đặc tả đầy đủ cả dạng **User Story (`US-01` $\rightarrow$ `US-10`)** tại [user-stories.md](../requirements/user-stories.md) lẫn ánh xạ trực tiếp sang các **sơ đồ mô hình hóa UML** của dự án:
+Mọi hạng mục trong Product Backlog được đặc tả đầy đủ dưới dạng **User Story (`US-01` $\rightarrow$ `US-10`)** tại [user-stories.md](../requirements/user-stories.md) và đối chiếu trực tiếp với đề bài gốc [DE_BAI_ASSIGNMENT_1_GOC.md](../DE_BAI_ASSIGNMENT_1_GOC.md):
 
 ### 3.1 PBI-01: Cấu trúc Monorepo & CSDL (FR-12)
 - **Ánh xạ Kiến trúc:** Mô hình 3 lớp Next.js – NestJS – PostgreSQL trong [README.md](../../README.md) và [deployment.md](../deployment.md).
-- **Mô hình Dữ liệu:** Sơ đồ Lớp Domain [class-domain.mmd](../diagrams/class/class-domain.mmd).
+- **Mô hình Dữ liệu:** Lược đồ thực thể tối thiểu (Mục 12.2) trong [`backend/prisma/schema.prisma`](../../backend/prisma/schema.prisma).
 - **Tiêu chí chấp nhận:**
   - `docker compose up -d` khởi động PostgreSQL 16 thành công trên cổng 5432.
   - Prisma kết nối được CSDL và chạy migration ban đầu không phát sinh lỗi.
 
 ### 3.2 PBI-02: Backend Products API (FR-01)
 - **Ánh xạ User Story:** `US-02` (API danh sách sản phẩm) trong [user-stories.md](../requirements/user-stories.md).
-- **Ánh xạ Sơ đồ Hoạt động:** Swimlane *Backend API & CSDL* trong [activity-flow.puml](../diagrams/activity/activity-flow.puml).
 - **Tiêu chí chấp nhận:**
   - `GET /products` trả về danh sách sản phẩm còn bán (`isAvailable: true`), hỗ trợ lọc theo query `category`.
   - `GET /products/:id` trả về chi tiết món kèm các tùy chọn size và danh sách topping; nếu không tìm thấy trả về HTTP 404 Not Found.
@@ -67,7 +66,7 @@ Mọi hạng mục trong Product Backlog được đặc tả đầy đủ cả 
   - Unit tests đạt 100% độ bao phủ dòng lệnh.
 
 ### 3.3 PBI-04: Giao diện Menu Mobile-First (FR-01, NFR-03)
-- **Ánh xạ Sơ đồ Hoạt động:** Swimlane *Giao diện Web* và hành động *Duyệt Menu đồ uống* trong [activity-flow.puml](../diagrams/activity/activity-flow.puml).
+- **Ánh xạ User Story:** `US-03` (Trang Menu Frontend) trong [user-stories.md](../requirements/user-stories.md).
 - **Tiêu chí chấp nhận:**
   - Tối ưu Mobile-First, đáp ứng mượt mà từ màn hình 375px (iPhone) đến Desktop.
   - Hiển thị Skeleton Loading khi đang tải dữ liệu từ API.

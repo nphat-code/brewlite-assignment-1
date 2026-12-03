@@ -21,9 +21,6 @@
   * 📈 [Sprint 2 Backlog, Burndown Chart, Review & Retrospective](docs/sprint/sprint-2-backlog.md)
   * 🏁 [Định nghĩa Hoàn thành (Definition of Done - DoD)](docs/sprint/definition-of-done.md)
   * 🌿 [Chiến lược phân nhánh Git & Quy trình Pull Request](docs/sprint/branching-strategy.md)
-* 📊 **Sơ đồ nghiệp vụ & dữ liệu minh họa (`docs/diagrams/`):**
-  * 🔄 [Sơ đồ Hoạt động luồng đặt món & thanh toán (Activity Diagram)](docs/diagrams/activity/README.md)
-  * 🏛️ [Sơ đồ Lớp Domain & Thực thể (Class Diagram)](docs/diagrams/class/README.md)
 * 📦 **Bàn giao sản phẩm & Báo cáo:**
   * 📄 [Báo cáo LaTeX Assignment 1 (`Assignment1_report.tex`)](docs/report/README.md)
   * 🐳 [Hướng dẫn Triển khai & Vận hành (Deployment Guide)](docs/deployment.md)
@@ -60,7 +57,6 @@ brewlite-assignment-1/
 │   ├── DE_BAI_ASSIGNMENT_1_GOC.md # Đề bài gốc Assignment 1 (10 Tasks Scrum)
 │   ├── requirements/        # 10 User Stories & Acceptance Criteria
 │   ├── sprint/              # Product Backlog, Sprint Backlogs, Burndown, DoD
-│   ├── diagrams/            # Activity Diagram & Class Diagram
 │   ├── report/              # Báo cáo LaTeX Assignment1_report.tex
 │   ├── deployment.md        # Hướng dẫn chạy & bàn giao
 │   └── release-notes.md     # Release Notes v1.0.0

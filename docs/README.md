@@ -17,10 +17,6 @@ docs/
 ├── requirements/                # User Stories & Acceptance Criteria
 │   └── user-stories.md          # 10 User Stories (US-01 -> US-10) chuẩn Scrum
 │
-├── diagrams/                    # Sơ đồ minh họa luồng nghiệp vụ & thực thể
-│   ├── activity/                # Sơ đồ hoạt động luồng đặt hàng & thanh toán
-│   └── class/                   # Sơ đồ lớp Domain & Thực thể
-│
 ├── sprint/                      # Tạo phẩm Agile Scrum
 │   ├── branching-strategy.md    # Chiến lược phân nhánh Git & Pull Request
 │   ├── definition-of-done.md    # Định nghĩa Hoàn thành (DoD)
