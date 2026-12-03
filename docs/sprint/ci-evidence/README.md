@@ -1,8 +1,8 @@
-# 🛡️ MINH CHỨNG CONTINUOUS INTEGRATION (TASK 4.4)
+# 🛡️ MINH CHỨNG KIỂM THỬ TỰ ĐỘNG CONTINUOUS INTEGRATION (CI)
 
-> **Căn cứ đề bài:** Mục 6.4 (Task 4.4 – Continuous Integration) trong [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](../../DE_BAI_ASSIGNMENT_2_GOC.md).  
+> **Căn cứ đề bài:** Mục 10 (Definition of Done — Không lỗi build & kiểm thử tự động) trong [`docs/DE_BAI_ASSIGNMENT_1_GOC.md`](../../DE_BAI_ASSIGNMENT_1_GOC.md).  
 > **Workflow:** [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (`Install -> Lint -> TypeCheck -> Unit Test -> Build`)  
-> **Kho mã nguồn:** [nphat-code/swe-project](https://github.com/nphat-code/swe-project)
+> **Kho mã nguồn:** [nphat-code/brewlite-assignment-1](https://github.com/nphat-code/brewlite-assignment-1)
 
 ---
 

@@ -9,7 +9,6 @@
 ```plaintext
 docs/report/Assigment_template_SGU/
 ├── Assignment1_report.tex    # Báo cáo Assignment 1 (Agile Scrum & 10 Tasks + Task 10 Backend)
-├── figures/                  # Hình ảnh sơ đồ (activity-flow.png, class-domain.png)
 ├── logoITSGU.png             # Logo Khoa CNTT ĐH Sài Gòn (Trang bìa)
 └── logoITSGUsmall.png        # Logo Khoa CNTT ĐH Sài Gòn (Header)
 ```

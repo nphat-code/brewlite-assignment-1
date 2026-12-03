@@ -1,8 +1,8 @@
 # 🏁 ĐỊNH NGHĨA HOÀN THÀNH (DEFINITION OF DONE - DoD)
 
 > **Dự án:** BrewLite — Hệ thống đặt đồ uống không dùng tiền mặt  
-> **Căn cứ đề bài:** Mục 6.1 (Task 4.1) trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](../DE_BAI_ASSIGNMENT_2_GOC.md).  
-> **Kho mã nguồn:** [https://github.com/nphat-code/swe-project](https://github.com/nphat-code/swe-project)
+> **Căn cứ đề bài:** Mục 10 (Definition of Done) trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_1_GOC.md`](../DE_BAI_ASSIGNMENT_1_GOC.md).  
+> **Kho mã nguồn:** [https://github.com/nphat-code/brewlite-assignment-1](https://github.com/nphat-code/brewlite-assignment-1)
 
 ---
 
@@ -45,14 +45,14 @@ Một Sprint được nghiệm thu khi đáp ứng các điều kiện:
 - [ ] **Đồng bộ cơ sở dữ liệu:**
   - Script Prisma Migration được kiểm tra chạy trơn tru trên database sạch (`prisma migrate reset`).
   - Script tạo dữ liệu mẫu (`prisma/seed.ts`) tạo đầy đủ dữ liệu thực tế cho menu, danh mục và topping.
-- [ ] **Truy vết yêu cầu (Traceability):**
-  - Cập nhật Ma trận truy vết ([`docs/traceability-matrix.md`](../traceability-matrix.md)) liên kết mã `FR` với mã nguồn và bài test tương ứng.
+- [ ] **Đối chiếu Backlog & User Stories:**
+  - Cập nhật trạng thái hoàn thành trong [`docs/sprint/product-backlog.md`](product-backlog.md) và đối chiếu tiêu chí chấp nhận tại [`docs/requirements/user-stories.md`](../requirements/user-stories.md).
 - [ ] **Họp tổng kết Sprint (Sprint Retrospective):**
   - Đánh giá những điểm làm tốt (What went well), thách thức phát sinh (Challenges) và kế hoạch hành động cải tiến (Action items).
 
 ---
 
-### 2.3 Cấp độ 3: Release / Production Level (Mức Bàn giao sản phẩm - Task 5)
+### 2.3 Cấp độ 3: Release / Delivery Level (Mức Bàn giao sản phẩm - Task 9 & 10)
 
 Sản phẩm được coi là sẵn sàng bàn giao nghiệm thu đồ án khi:
 
@@ -61,5 +61,5 @@ Sản phẩm được coi là sẵn sàng bàn giao nghiệm thu đồ án khi:
   - Ứng dụng chạy trên môi trường có thể truy cập qua Internet với giao thức an toàn HTTPS (cổng 443).
   - Endpoint kiểm tra sức khỏe `GET /health` phản hồi HTTP `200 OK` kèm trạng thái kết nối Database.
 - [ ] **Hồ sơ tài liệu đầy đủ:**
-  - Bản báo cáo học thuật định dạng PDF chuẩn khoa CNTT Đại học Sài Gòn ([`Assignment_report.pdf`](../report/Assigment_template_SGU/Assignment_report.pdf)) bao gồm đầy đủ 5 nhiệm vụ và các sơ đồ kiến trúc.
-  - Tệp hướng dẫn triển khai và phục hồi ([`docs/deployment.md`](../deployment.md)) có thể chạy lặp lại độc lập bởi bất kỳ kỹ sư nào.
+  - Báo cáo học thuật LaTeX chuẩn khoa CNTT Đại học Sài Gòn ([`Assignment1_report.tex`](../report/Assigment_template_SGU/Assignment1_report.tex)) trình bày đầy đủ quy trình Agile Scrum và 10 Tasks Assignment 1.
+  - Tệp hướng dẫn triển khai và bàn giao ([`docs/deployment.md`](../deployment.md)) cùng `docker-compose.yml` chạy trọn bộ 3 services.

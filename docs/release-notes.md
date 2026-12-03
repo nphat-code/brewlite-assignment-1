@@ -2,13 +2,13 @@
 
 > **Phiên bản:** `v1.0.0` (MVP Release — Sprint 1 & Sprint 2 Delivery)  
 > **Dự án:** BrewLite — Hệ thống đặt đồ uống không dùng tiền mặt  
-> **Kho mã nguồn:** [nphat-code/swe-project](https://github.com/nphat-code/swe-project)
+> **Kho mã nguồn:** [nphat-code/brewlite-assignment-1](https://github.com/nphat-code/brewlite-assignment-1)
 
 ---
 
 ## 1. TỔNG QUAN PHIÊN BẢN `v1.0.0`
 
-Phiên bản `v1.0.0` hoàn thiện toàn bộ 10 Tasks của **Assignment 1** và lộ trình 5 Tasks của **Assignment 2** từ đặc tả yêu cầu đến đóng gói, kiểm thử 3 tầng, quy trình CI/CD và triển khai thực tế trên máy chủ **AWS EC2 (Ubuntu 26.04 LTS)**:
+Phiên bản `v1.0.0` hoàn thiện toàn bộ **10 Tasks của Assignment 1** theo quy trình Agile Scrum, từ thu thập yêu cầu, lập trình MVP + nghiệp vụ Task 10 Backend, kiểm thử tự động 3 tầng đến đóng gói Docker Compose và bàn giao vận hành:
 
 * **Production URL (AWS EC2):**
   * Frontend Web / PWA: [https://nphat-brewlite.duckdns.org](https://nphat-brewlite.duckdns.org)
@@ -59,8 +59,8 @@ curl -f http://localhost:3001/health
 ### Cách 2: Rollback bằng Image Tag trên GHCR (`sha-<previous>` hoặc `vX.Y.Z`)
 ```bash
 export BREWLITE_IMAGE_TAG=sha-<PREVIOUS_GOOD_SHA>
-docker pull ghcr.io/<OWNER>/swe-project-backend:${BREWLITE_IMAGE_TAG}
-docker pull ghcr.io/<OWNER>/swe-project-frontend:${BREWLITE_IMAGE_TAG}
+docker pull ghcr.io/<OWNER>/brewlite-assignment-1-backend:${BREWLITE_IMAGE_TAG}
+docker pull ghcr.io/<OWNER>/brewlite-assignment-1-frontend:${BREWLITE_IMAGE_TAG}
 docker compose up -d --no-build
 ```
 

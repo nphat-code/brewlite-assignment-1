@@ -1,6 +1,6 @@
 # 🚀 HƯỚNG DẪN TRIỂN KHAI HỆ THỐNG (DEPLOYMENT GUIDE) — BREWLITE
 
-> **Căn cứ đề bài:** Mục 5.2 (Task 3.2 - 1.0 điểm) & Mục 7.3, 8.1 trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](DE_BAI_ASSIGNMENT_2_GOC.md).  
+> **Căn cứ đề bài:** Mục 8 (Task 9 — Bàn giao `docker-compose` & `README`) và Mục 11 trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_1_GOC.md`](DE_BAI_ASSIGNMENT_1_GOC.md).  
 > **Dự án:** Hệ thống đặt đồ uống không dùng tiền mặt BrewLite (Cashless Coffee Ordering System).  
 > **Căn cứ triển khai:** Triển khai trên máy chủ đám mây AWS EC2 Ubuntu, phân định 3 ranh giới môi trường (Local $\rightarrow$ CI $\rightarrow$ Production), cấu hình Nginx Reverse Proxy, SSL HTTPS và CSDL bền vững.
 
@@ -168,8 +168,8 @@ Triển khai thực tế trên máy chủ **AWS EC2 (Ubuntu 26.04 LTS, IP `3.26.
 
 #### Bước 2: Clone mã nguồn & Chạy Script Bootstrap tự động
 ```bash
-git clone https://github.com/nphat-code/swe-project.git
-cd swe-project
+git clone https://github.com/nphat-code/brewlite-assignment-1.git
+cd brewlite-assignment-1
 chmod +x deploy/aws-ec2-bootstrap.sh
 ./deploy/aws-ec2-bootstrap.sh
 newgrp docker

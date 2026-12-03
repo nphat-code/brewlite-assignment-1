@@ -225,13 +225,6 @@ Luồng nghiệp vụ chính (Happy Path) của BrewLite MVP:
 $$\text{Mở app} \rightarrow \text{Xem menu} \rightarrow \text{Chọn Size/Topping} \rightarrow \text{Giỏ hàng} \rightarrow \text{Đăng nhập JWT} \rightarrow \text{Thanh toán} \rightarrow \text{Xác nhận đơn}$$
 Khi thanh toán gặp lỗi, đơn chuyển sang trạng thái \texttt{PAYMENT\_FAILED}, giỏ hàng được giữ nguyên để khách hàng thử lại mà không cần chọn lại từ đầu.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/activity-flow.png}
-  \caption{Sơ đồ hoạt động luồng nghiệp vụ gọi món và thanh toán BrewLite}
-  \label{fig:a1-activity}
-\end{figure}
-
 \subsection{Kiến trúc công nghệ và 5 màn hình MVP cốt lõi}
 \begin{table}[h!]
 \centering
@@ -387,13 +380,6 @@ Toàn bộ dự án sở hữu \textbf{32 test suites / 143 test cases} (Backend
 \subsection{Mô hình thực thể dữ liệu tối thiểu}
 Lược đồ PostgreSQL (\texttt{backend/prisma/schema.prisma}) hiện thực đầy đủ các thực thể bắt buộc của Mục 12.2 Assignment 1: \texttt{Product} (\texttt{id}, \texttt{name}, \texttt{basePrice}, \texttt{imageUrl}, \texttt{stock}, \texttt{version}), \texttt{User} (\texttt{id}, \texttt{email}, \texttt{passwordHash}, \texttt{role}, \texttt{loyaltyPoints}), \texttt{Order} (\texttt{id}, \texttt{userId}, \texttt{status}, \texttt{totalAmount}, \texttt{discountAmount}, \texttt{finalAmount}, \texttt{createdAt}), \texttt{OrderItem} (\texttt{id}, \texttt{orderId}, \texttt{productId}, \texttt{sizeCode}, \texttt{quantity}, \texttt{lineTotal}), \texttt{Payment} (\texttt{id}, \texttt{orderId}, \texttt{idempotencyKey}, \texttt{amount}, \texttt{method}, \texttt{status}), cùng \texttt{ProductCategory}, \texttt{SizeOption}, \texttt{Topping} và \texttt{Voucher}.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth,height=0.48\textheight,keepaspectratio]{figures/class-domain.png}
-  \caption{Sơ đồ lớp miền nghiệp vụ và quan hệ thực thể hệ thống BrewLite}
-  \label{fig:a1-class}
-\end{figure}
-
 \subsection{Kiểm chứng Definition of Done (DoD)}
 Mọi Task trong Product Backlog đều được nghiệm thu chặt chẽ theo 4 tiêu chuẩn DoD của Mục 10 Assignment 1 (chi tiết tại \texttt{docs/sprint/definition-of-done.md}):
 \begin{enumerate}[1.]
@@ -408,7 +394,7 @@ Mọi Task trong Product Backlog đều được nghiệm thu chặt chẽ theo 
 
 \subsection{Hồ sơ bàn giao và Môi trường Demo trực tuyến}
 \begin{itemize}
-  \item \textbf{Kho mã nguồn GitHub (Tag \texttt{v1.0.0}):} \url{https://github.com/nphat-code/swe-project}
+  \item \textbf{Kho mã nguồn GitHub (Tag \texttt{v1.0.0}):} \url{https://github.com/nphat-code/brewlite-assignment-1}
   \item \textbf{Bản triển khai trực tuyến trên AWS EC2 (HTTPS):}
     \begin{itemize}
       \item Giao diện Web / PWA: \url{https://nphat-brewlite.duckdns.org}

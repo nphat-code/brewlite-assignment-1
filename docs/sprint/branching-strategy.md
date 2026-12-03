@@ -1,8 +1,8 @@
 # 🌿 CHIẾN LƯỢC PHÂN NHÁNH VÀ QUY TRÌNH PULL REQUEST (GIT BRANCHING STRATEGY)
 
 > **Dự án:** BrewLite — Hệ thống đặt đồ uống không dùng tiền mặt  
-> **Căn cứ đề bài:** Mục 6.1 (Task 4.1) trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](../DE_BAI_ASSIGNMENT_2_GOC.md).  
-> **Kho mã nguồn:** [https://github.com/nphat-code/swe-project](https://github.com/nphat-code/swe-project)
+> **Căn cứ đề bài:** Mục 10 (Definition of Done — Quy trình Git & Review) trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_1_GOC.md`](../DE_BAI_ASSIGNMENT_1_GOC.md).  
+> **Kho mã nguồn:** [https://github.com/nphat-code/brewlite-assignment-1](https://github.com/nphat-code/brewlite-assignment-1)
 
 ---
 

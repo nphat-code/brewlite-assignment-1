@@ -1,8 +1,8 @@
 # Kịch Bản Trình Bày & Bảo Vệ Đồ Án — BrewLite
 
 **Đề tài:** BrewLite — Hệ thống đặt và thanh toán đồ uống không dùng tiền mặt (*Cashless Coffee Ordering System*)  
-**Phạm vi:** Assignment 1 (10 Tasks Scrum) & Assignment 2 (5 Tasks: Requirements → Deployment)  
-**Kho mã nguồn:** [https://github.com/nphat-code/swe-project](https://github.com/nphat-code/swe-project)  
+**Phạm vi:** Assignment 1 — Quy trình Agile Scrum & 10 Tasks MVP (VER 1.0)  
+**Kho mã nguồn:** [https://github.com/nphat-code/brewlite-assignment-1](https://github.com/nphat-code/brewlite-assignment-1)  
 **Live Production:** [https://nphat-brewlite.duckdns.org](https://nphat-brewlite.duckdns.org)  
 **Thời lượng gợi ý:** 6 – 8 phút (trình bày tổng quan + demo trực tiếp)
 
@@ -15,8 +15,7 @@
 
 **Nội dung cần nêu:**
 - **Mục tiêu:** Giảm thời gian xếp hàng, loại bỏ sai sót ghi chú size/topping và xử lý 100% thanh toán không tiền mặt.
-- **Assignment 1:** Hoàn thiện **10 User Stories (`US-01` → `US-10`)** kèm Acceptance Criteria (`docs/requirements/user-stories.md`) và tổ chức Product Backlog qua 3 Sprint.
-- **Assignment 2 (Task 1):** Hoàn thiện bộ tài liệu khai thác yêu cầu gồm Bối cảnh & 6 nhóm Stakeholder (`docs/requirements/context-and-scope.md`), Ma trận FR/NFR (`docs/requirements/system-requirements-matrix.md`) và Đặc tả Use Case trọng tâm (`docs/requirements/core-use-case-specification.md`).
+- **Phạm vi Assignment 1:** Hoàn thiện **10 User Stories (`US-01` → `US-10`)** kèm Acceptance Criteria (`docs/requirements/user-stories.md`) và tổ chức Product Backlog theo 10 Tasks Scrum (`docs/sprint/product-backlog.md`).
 
 ---
 
@@ -56,10 +55,10 @@
 ## Phần 4: Quy trình Scrum, Kiểm thử & Triển khai Production (1 phút)
 
 > **Lời thoại gợi ý:**  
-> *"Toàn bộ dự án được quản lý theo Scrum, có ma trận truy vết, bộ kiểm thử tự động và CI/CD deploy trực tiếp lên AWS EC2."*
+> *"Toàn bộ dự án được quản lý theo quy trình Agile Scrum đầy đủ, có Definition of Done, bộ kiểm thử tự động và Docker Compose bàn giao chạy 1 lệnh."*
 
 **Số liệu thực tế để trích dẫn:**
-- **Scrum & Truy vết:** Có Branching Strategy, Definition of Done (DoD), Sprint 1 & Sprint 2 Backlog, Burndown Chart, Review & Retrospective (`docs/sprint/`) và Ma trận truy vết `FR/US → Use Case → UML → Code → Test` (`docs/traceability-matrix.md`).
+- **Quy trình Scrum:** Có Branching Strategy, Definition of Done (DoD), Product Backlog (10 Tasks), Sprint 1 & Sprint 2 Backlog, Burndown Chart, Review & Retrospective (`docs/sprint/`).
 - **Kiểm thử tự động:**
   - **Backend:** 17 test suites / 89 unit tests (riêng Task 10 AS1 đạt 4/4 suites, 23/23 tests) + bộ HTTP E2E tests (`test:e2e`).
   - **Frontend:** 14 test suites / 52 tests + `eslint` (0 lỗi/0 cảnh báo), `tsc --noEmit` và `next build` đều pass.
@@ -82,7 +81,7 @@ Mở sẵn các tab sau trước khi quay/trình bày:
    - Lướt nhanh danh sách endpoint REST API (`Auth`, `Products`, `Vouchers`, `Orders`, `Payments`).
 3. **Tab 3 — Healthcheck (`https://nphat-brewlite.duckdns.org/health`):**
    - Chỉ ra `status: "ok"` và `database: { status: "up" }`.
-4. **Tab 4 — GitHub Actions (`https://github.com/nphat-code/swe-project/actions`):**
+4. **Tab 4 — GitHub Actions (`https://github.com/nphat-code/brewlite-assignment-1/actions`):**
    - Cho thấy pipeline CI/CD chạy tự động và trạng thái xanh.
 
 ---
@@ -90,9 +89,9 @@ Mở sẵn các tab sau trước khi quay/trình bày:
 ## Phần 6: Trả lời nhanh câu hỏi vấn đáp thường gặp (Q&A)
 
 1. **Hệ thống có làm quản lý nguyên liệu hay màn hình pha chế KDS cho Barista không?**  
-   - *Trả lời:* Dạ không thuộc phạm vi MVP. Theo tài liệu phạm vi (`docs/requirements/context-and-scope.md`), đề tài tập trung vào luồng cốt lõi **Click & Collect & Thanh toán không tiền mặt** cho khách hàng (đủ 5 màn hình MVP và 7 APIs của Assignment 1, kèm tồn kho theo sản phẩm + Optimistic Locking và Order State Machine). Phần **quản lý kho nguyên liệu định lượng** và **màn hình KDS realtime cho Barista** được định nghĩa rõ trong **Future Scope** cho giai đoạn mở rộng tiếp theo.
-2. **Vì sao Backend vẫn có `POST /api/payments` trong khi giao diện chỉ dùng PayOS VietQR?**  
-   - *Trả lời:* Giao diện người dùng chỉ dùng **PayOS VietQR thật** để đảm bảo trải nghiệm thanh toán thực tế không mock. Backend vẫn giữ `POST /api/payments` để các bài kiểm thử tự động (Unit Test & E2E Test trong CI/CD) chạy ổn định, không phụ thuộc mạng ngoài hay phát sinh giao dịch ngân hàng thật khi chạy pipeline.
+   - *Trả lời:* Dạ không thuộc phạm vi MVP. Theo Mục 3.2 đề bài gốc (`docs/DE_BAI_ASSIGNMENT_1_GOC.md`), chức năng nhân viên quầy/Barista nằm ngoài phạm vi MVP và là phần mở rộng. Assignment 1 tập trung trọn vẹn vào luồng đặt hàng & thanh toán không tiền mặt cho khách hàng (đủ 5 màn hình MVP, 7 APIs tối thiểu và 4 nghiệp vụ Task 10: Order State Machine, Idempotent Payment, Optimistic Locking tồn kho, Voucher/Loyalty).
+2. **Hệ thống hỗ trợ những phương thức thanh toán không tiền mặt nào?**  
+   - *Trả lời:* Giao diện Checkout hỗ trợ đầy đủ cả **Mock Payment** theo đúng yêu cầu Task 8 (Ví điện tử MoMo / Thẻ ngân hàng, kèm tùy chọn giả lập lỗi `PAYMENT_FAILED` giữ nguyên giỏ hàng) lẫn **Chuyển khoản VietQR thật qua PayOS** (`POST /api/payments/payos`).
 3. **Làm sao đảm bảo khách bấm thanh toán 2 lần không bị trừ tiền/tạo đơn trùng?**  
    - *Trả lời:* Frontend sinh `Idempotency-Key` (UUIDv4) cho mỗi phiên thanh toán; Backend kiểm tra khóa này trong bảng `Payment` để trả về kết quả cũ nếu trùng lặp, kết hợp `assertTransition` và `Prisma.$transaction` đảm bảo tính nhất quán dữ liệu.
 

@@ -29,7 +29,6 @@ docs/
     ├── README.md
     └── Assigment_template_SGU/
         ├── Assignment1_report.tex
-        ├── figures/             # activity-flow.png, class-domain.png
         ├── logoITSGU.png
         └── logoITSGUsmall.png
 ```
