@@ -48,17 +48,17 @@ Product Backlog của BrewLite được quản lý theo mô hình Agile Scrum, t
 
 ## 3. ÁNH XẠ HẠNG MỤC BACKLOG VỚI SƠ ĐỒ UML & TIÊU CHÍ CHẤP NHẬN
 
-Mọi hạng mục trong Product Backlog được đặc tả đầy đủ cả dạng **User Story (`US-01` $\rightarrow$ `US-10`)** tại [user-stories.md](../requirements/user-stories.md) lẫn ánh xạ trực tiếp sang các **sơ đồ mô hình hóa UML** tại Task 2:
+Mọi hạng mục trong Product Backlog được đặc tả đầy đủ cả dạng **User Story (`US-01` $\rightarrow$ `US-10`)** tại [user-stories.md](../requirements/user-stories.md) lẫn ánh xạ trực tiếp sang các **sơ đồ mô hình hóa UML** của dự án:
 
 ### 3.1 PBI-01: Cấu trúc Monorepo & CSDL (FR-12)
-- **Ánh xạ Kiến trúc:** Container Diagram trong [architecture-description.md](../architecture/architecture-description.md).
+- **Ánh xạ Kiến trúc:** Mô hình 3 lớp Next.js – NestJS – PostgreSQL trong [README.md](../../README.md) và [deployment.md](../deployment.md).
 - **Mô hình Dữ liệu:** Sơ đồ Lớp Domain [class-domain.mmd](../diagrams/class/class-domain.mmd).
 - **Tiêu chí chấp nhận:**
   - `docker compose up -d` khởi động PostgreSQL 16 thành công trên cổng 5432.
   - Prisma kết nối được CSDL và chạy migration ban đầu không phát sinh lỗi.
 
 ### 3.2 PBI-02: Backend Products API (FR-01)
-- **Ánh xạ Use Case:** `UC01` (Xem thực đơn) trong [use-case-system.mmd](../diagrams/use-case/use-case-system.mmd).
+- **Ánh xạ User Story:** `US-02` (API danh sách sản phẩm) trong [user-stories.md](../requirements/user-stories.md).
 - **Ánh xạ Sơ đồ Hoạt động:** Swimlane *Backend API & CSDL* trong [activity-flow.puml](../diagrams/activity/activity-flow.puml).
 - **Tiêu chí chấp nhận:**
   - `GET /products` trả về danh sách sản phẩm còn bán (`isAvailable: true`), hỗ trợ lọc theo query `category`.

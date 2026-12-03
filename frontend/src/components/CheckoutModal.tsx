@@ -5,12 +5,14 @@ import Image from 'next/image';
 import QRCode from 'qrcode';
 import {
   AlertCircle,
+  CreditCard,
   Loader2,
   QrCode,
   RefreshCw,
   ShieldCheck,
   Sparkles,
   Tag,
+  Wallet,
   X,
 } from 'lucide-react';
 import {
@@ -18,6 +20,7 @@ import {
   createPayosPayment,
   formatCurrency,
   generateIdempotencyKey,
+  processPayment,
   syncPayosPayment,
   validateVoucherCode,
 } from '../lib/api';
@@ -44,6 +47,16 @@ interface CheckoutModalProps {
 const PHONE_REGEX = /^[0-9+\-\s]{8,15}$/;
 const QUICK_VOUCHERS = ['BREWLITEFIRST', 'COFFEELOVER'] as const;
 
+function resolveInitialPaymentMethod(retryOrder: OrderRecord | null): PaymentMethod {
+  if (retryOrder?.paymentMethod === 'CARD') {
+    return 'CARD';
+  }
+  if (retryOrder?.paymentMethod === 'PAYOS_VIETQR') {
+    return 'PAYOS_VIETQR';
+  }
+  return 'WALLET';
+}
+
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   user,
@@ -51,6 +64,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   retryOrder = null,
   onClose,
   onPaymentSuccess,
+  onPaymentFailed,
 }) => {
   const items = useCartStore((state) => state.items);
   const appliedVoucher = useCartStore((state) => state.appliedVoucher);
@@ -58,7 +72,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const clearVoucher = useCartStore((state) => state.clearVoucher);
   const clearCart = useCartStore((state) => state.clearCart);
 
-  const paymentMethod: PaymentMethod = 'PAYOS_VIETQR';
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() =>
+    resolveInitialPaymentMethod(retryOrder)
+  );
+  const [simulateFailure, setSimulateFailure] = useState<boolean>(false);
   const [customerName, setCustomerName] = useState<string>(
     retryOrder?.customerName ?? user.fullName
   );
@@ -70,12 +87,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [voucherError, setVoucherError] = useState<string | null>(null);
   const [isApplyingVoucher, setIsApplyingVoucher] = useState<boolean>(false);
   const [activeOrder, setActiveOrder] = useState<OrderRecord | null>(retryOrder);
-  const failedOrder = retryOrder?.status === 'PAYMENT_FAILED' ? retryOrder : null;
-  const [idempotencyKey] = useState<string>(() => generateIdempotencyKey());
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => generateIdempotencyKey());
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [payosSession, setPayosSession] = useState<PayosCheckoutResponse | null>(null);
   const [payosQrDataUrl, setPayosQrDataUrl] = useState<string>('');
+
+  const failedOrder = activeOrder?.status === 'PAYMENT_FAILED' ? activeOrder : null;
 
   const cartTotals = useMemo(
     () => calculateCartTotals(items, appliedVoucher),
@@ -139,6 +157,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const earnedPointsPreview = Math.floor(displayFinalAmount / 10000);
   const isLockedOrder = Boolean(activeOrder);
 
+  const handleSelectPaymentMethod = (method: PaymentMethod) => {
+    setPaymentMethod(method);
+    setErrorMessage(null);
+    if (method !== 'PAYOS_VIETQR') {
+      setPayosSession(null);
+      setPayosQrDataUrl('');
+    }
+  };
+
   const handleApplyVoucher = async (rawCode: string) => {
     setVoucherError(null);
     setIsApplyingVoucher(true);
@@ -200,16 +227,42 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         setActiveOrder(targetOrder);
       }
 
-      const payosData = await createPayosPayment(accessToken, {
+      if (paymentMethod === 'PAYOS_VIETQR') {
+        const payosData = await createPayosPayment(accessToken, {
+          orderId: targetOrder.id,
+          idempotencyKey,
+        });
+        const qrDataUrl = await QRCode.toDataURL(payosData.qrCode, {
+          width: 220,
+          margin: 1,
+        }).catch(() => '');
+        setPayosQrDataUrl(qrDataUrl);
+        setPayosSession(payosData);
+        return;
+      }
+
+      const paymentResult = await processPayment(accessToken, {
         orderId: targetOrder.id,
+        method: paymentMethod,
         idempotencyKey,
+        simulateFailure,
       });
-      const qrDataUrl = await QRCode.toDataURL(payosData.qrCode, {
-        width: 220,
-        margin: 1,
-      }).catch(() => '');
-      setPayosQrDataUrl(qrDataUrl);
-      setPayosSession(payosData);
+
+      if (paymentResult.success) {
+        if (!retryOrder) {
+          clearCart();
+        }
+        onPaymentSuccess(paymentResult);
+        return;
+      }
+
+      setActiveOrder(paymentResult.order);
+      setIdempotencyKey(generateIdempotencyKey());
+      setSimulateFailure(false);
+      setErrorMessage(
+        `${paymentResult.message}. Giỏ hàng được giữ nguyên, bạn có thể thử thanh toán lại.`
+      );
+      onPaymentFailed?.(paymentResult.order);
     } catch (error) {
       setErrorMessage(
         error instanceof Error ? error.message : 'Đã xảy ra lỗi khi thanh toán, vui lòng thử lại'
@@ -464,8 +517,74 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <p className="text-xs font-bold text-[#1e3932]">
                 Phương thức thanh toán (Không dùng tiền mặt)
               </p>
-              <div className="grid grid-cols-1 gap-2.5">
-                <div className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-[#006241] bg-[#d4e9e2]/35">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label
+                  className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
+                    paymentMethod === 'WALLET'
+                      ? 'border-[#006241] bg-[#d4e9e2]/35'
+                      : 'border-stone-200 bg-white hover:border-[#006241]/40'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="WALLET"
+                    checked={paymentMethod === 'WALLET'}
+                    onChange={() => handleSelectPaymentMethod('WALLET')}
+                    className="sr-only"
+                  />
+                  <div className="w-9 h-9 rounded-full bg-[#d4e9e2] text-[#006241] flex items-center justify-center flex-shrink-0">
+                    <Wallet className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-xs sm:text-sm font-black text-[#1e3932]">
+                      Ví điện tử
+                    </span>
+                    <span className="block text-[11px] text-[#595959]">MoMo / VNPay (Mock)</span>
+                  </div>
+                </label>
+
+                <label
+                  className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
+                    paymentMethod === 'CARD'
+                      ? 'border-[#006241] bg-[#d4e9e2]/35'
+                      : 'border-stone-200 bg-white hover:border-[#006241]/40'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="CARD"
+                    checked={paymentMethod === 'CARD'}
+                    onChange={() => handleSelectPaymentMethod('CARD')}
+                    className="sr-only"
+                  />
+                  <div className="w-9 h-9 rounded-full bg-[#f2f0eb] text-[#1e3932] flex items-center justify-center flex-shrink-0">
+                    <CreditCard className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-xs sm:text-sm font-black text-[#1e3932]">
+                      Thẻ ngân hàng
+                    </span>
+                    <span className="block text-[11px] text-[#595959]">Visa / Napas (Mock)</span>
+                  </div>
+                </label>
+
+                <label
+                  className={`sm:col-span-2 flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
+                    paymentMethod === 'PAYOS_VIETQR'
+                      ? 'border-[#006241] bg-[#d4e9e2]/35'
+                      : 'border-stone-200 bg-white hover:border-[#006241]/40'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="PAYOS_VIETQR"
+                    checked={paymentMethod === 'PAYOS_VIETQR'}
+                    onChange={() => handleSelectPaymentMethod('PAYOS_VIETQR')}
+                    className="sr-only"
+                  />
                   <div className="w-9 h-9 rounded-full bg-[#006241] text-white flex items-center justify-center flex-shrink-0">
                     <QrCode className="w-4 h-4" />
                   </div>
@@ -475,16 +594,45 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         Chuyển khoản nhanh VietQR
                       </span>
                       <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#d4e9e2] text-[#006241]">
-                        Tức thì
+                        PayOS
                       </span>
                     </div>
                     <span className="block text-[11px] text-[#595959]">
                       Quét mã QR bằng app Ngân hàng bất kỳ • Tự động xác nhận đơn
                     </span>
                   </div>
-                </div>
+                </label>
               </div>
             </div>
+
+            {paymentMethod !== 'PAYOS_VIETQR' && (
+              <div className="rounded-2xl border border-stone-200/90 bg-[#f2f0eb]/60 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="checkout-simulate-failure"
+                    className="flex items-center gap-2.5 text-xs font-bold text-[#1e3932] cursor-pointer"
+                  >
+                    <input
+                      id="checkout-simulate-failure"
+                      type="checkbox"
+                      checked={simulateFailure}
+                      onChange={(event) => setSimulateFailure(event.target.checked)}
+                      className="w-4 h-4 rounded accent-[#006241]"
+                    />
+                    <span>Mô phỏng thanh toán thất bại (PAYMENT_FAILED)</span>
+                  </label>
+                  <span
+                    className={`text-[10px] font-black px-2 py-0.5 rounded-full flex-shrink-0 ${
+                      simulateFailure
+                        ? 'bg-rose-100 text-rose-700'
+                        : 'bg-[#d4e9e2] text-[#006241]'
+                    }`}
+                  >
+                    {simulateFailure ? 'Thất bại' : 'Thành công'}
+                  </span>
+                </div>
+              </div>
+            )}
 
             {payosSession ? (
               <div className="rounded-2xl border-2 border-[#006241]/40 bg-[#d4e9e2]/20 p-4 space-y-3 text-center">
@@ -551,7 +699,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             </div>
 
-            {earnedPointsPreview > 0 && (
+            {earnedPointsPreview > 0 && !simulateFailure && (
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1e3932] bg-[#f2f0eb] px-3 py-1.5 rounded-xl">
                 <Sparkles className="w-3.5 h-3.5 text-[#cba258]" />
                 <span>Nhận ngay +{earnedPointsPreview} điểm thưởng sau khi thanh toán</span>
@@ -572,7 +720,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 ) : (
                   <>
                     <span>
-                      {failedOrder ? 'Thử thanh toán lại' : 'Tạo mã QR thanh toán'}
+                      {paymentMethod === 'PAYOS_VIETQR'
+                        ? failedOrder
+                          ? 'Thử thanh toán lại'
+                          : 'Tạo mã QR thanh toán'
+                        : failedOrder
+                          ? 'Thử thanh toán lại'
+                          : 'Xác nhận trả'}
                     </span>
                     <span>•</span>
                     <span className="font-black">{formatCurrency(displayFinalAmount)}</span>
@@ -586,4 +740,3 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     </div>
   );
 };
-

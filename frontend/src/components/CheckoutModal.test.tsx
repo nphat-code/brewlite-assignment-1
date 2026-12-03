@@ -10,6 +10,7 @@ jest.mock('../lib/api', () => {
   return {
     ...actual,
     createOrder: jest.fn(),
+    processPayment: jest.fn(),
     createPayosPayment: jest.fn(),
     syncPayosPayment: jest.fn(),
     validateVoucherCode: jest.fn(),
@@ -40,7 +41,7 @@ describe('CheckoutModal', () => {
     note: null,
     status: 'PENDING',
     paymentStatus: 'UNPAID',
-    paymentMethod: 'PAYOS_VIETQR',
+    paymentMethod: 'CARD',
     totalAmount: 76000,
     discountAmount: 0,
     finalAmount: 76000,
@@ -91,9 +92,152 @@ describe('CheckoutModal', () => {
     jest.clearAllMocks();
   });
 
+  it('creates order, processes mock CARD payment with Idempotency-Key, clears cart, and invokes onPaymentSuccess', async () => {
+    const onClose = jest.fn();
+    const onPaymentSuccess = jest.fn();
+    const paidResponse: ProcessPaymentResponse = {
+      success: true,
+      idempotentReplay: false,
+      message: 'Thanh toán thành công',
+      payment: {
+        id: 'pay-1',
+        orderId: 'order-1',
+        idempotencyKey: 'key-1',
+        amount: 76000,
+        method: 'CARD',
+        status: 'PAID',
+        transactionId: 'TXN-1001',
+        paidAt: '2026-11-09T10:01:00.000Z',
+        createdAt: '2026-11-09T10:01:00.000Z',
+      },
+      order: {
+        ...pendingOrder,
+        status: 'PAID',
+        paymentStatus: 'PAID',
+      },
+      loyaltyPointsEarned: 7,
+      loyaltyPointsBalance: 17,
+    };
+
+    (api.createOrder as jest.Mock).mockResolvedValueOnce(pendingOrder);
+    (api.processPayment as jest.Mock).mockResolvedValueOnce(paidResponse);
+
+    render(
+      <CheckoutModal
+        isOpen={true}
+        user={user}
+        accessToken="jwt-token"
+        onClose={onClose}
+        onPaymentSuccess={onPaymentSuccess}
+      />
+    );
+
+    expect(screen.getByText(/Americano Đá Tươi Mát/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ví điện tử/i)).toBeInTheDocument();
+    expect(screen.getByText(/Thẻ ngân hàng/i)).toBeInTheDocument();
+    expect(screen.getByText(/Chuyển khoản nhanh VietQR/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText(/Thẻ ngân hàng/i));
+    fireEvent.click(screen.getByRole('button', { name: /Xác nhận trả/i }));
+
+    await waitFor(() => {
+      expect(api.createOrder).toHaveBeenCalledWith(
+        'jwt-token',
+        expect.objectContaining({
+          paymentMethod: 'CARD',
+          items: [
+            expect.objectContaining({
+              productId: 'prod-1',
+              sizeId: 'size-s',
+              sizeCode: 'S',
+              quantity: 2,
+            }),
+          ],
+        })
+      );
+    });
+
+    await waitFor(() => {
+      expect(api.processPayment).toHaveBeenCalledWith(
+        'jwt-token',
+        expect.objectContaining({
+          orderId: 'order-1',
+          method: 'CARD',
+          idempotencyKey: expect.any(String),
+          simulateFailure: false,
+        })
+      );
+    });
+
+    expect(onPaymentSuccess).toHaveBeenCalledWith(paidResponse);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('preserves cart and allows retry when simulated mock payment fails (PAYMENT_FAILED)', async () => {
+    const onClose = jest.fn();
+    const onPaymentSuccess = jest.fn();
+    const onPaymentFailed = jest.fn();
+
+    const failedOrder: OrderRecord = {
+      ...pendingOrder,
+      paymentMethod: 'WALLET',
+      status: 'PAYMENT_FAILED',
+      paymentStatus: 'FAILED',
+    };
+
+    const failedResponse: ProcessPaymentResponse = {
+      success: false,
+      idempotentReplay: false,
+      message: 'Thanh toán không thành công, đơn hàng được đánh dấu PAYMENT_FAILED',
+      payment: {
+        id: 'pay-fail',
+        orderId: 'order-1',
+        idempotencyKey: 'key-fail',
+        amount: 76000,
+        method: 'WALLET',
+        status: 'FAILED',
+        transactionId: null,
+        paidAt: null,
+        createdAt: '2026-11-09T10:01:00.000Z',
+      },
+      order: failedOrder,
+      loyaltyPointsEarned: 0,
+      loyaltyPointsBalance: 10,
+    };
+
+    (api.createOrder as jest.Mock).mockResolvedValueOnce(pendingOrder);
+    (api.processPayment as jest.Mock).mockResolvedValueOnce(failedResponse);
+
+    render(
+      <CheckoutModal
+        isOpen={true}
+        user={user}
+        accessToken="jwt-token"
+        onClose={onClose}
+        onPaymentSuccess={onPaymentSuccess}
+        onPaymentFailed={onPaymentFailed}
+      />
+    );
+
+    fireEvent.click(screen.getByLabelText(/Mô phỏng thanh toán thất bại/i));
+    fireEvent.click(screen.getByRole('button', { name: /Xác nhận trả/i }));
+
+    await waitFor(() => {
+      expect(onPaymentFailed).toHaveBeenCalledWith(failedOrder);
+    });
+
+    expect(onPaymentSuccess).not.toHaveBeenCalled();
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Thử thanh toán lại/i })).toBeInTheDocument();
+  });
+
   it('creates order with PAYOS_VIETQR, generates QR, syncs payment, clears cart, and invokes onPaymentSuccess', async () => {
     const onClose = jest.fn();
     const onPaymentSuccess = jest.fn();
+    const payosOrder: OrderRecord = {
+      ...pendingOrder,
+      paymentMethod: 'PAYOS_VIETQR',
+    };
     const paidResponse: ProcessPaymentResponse = {
       success: true,
       idempotentReplay: false,
@@ -110,7 +254,7 @@ describe('CheckoutModal', () => {
         createdAt: '2026-11-09T10:01:00.000Z',
       },
       order: {
-        ...pendingOrder,
+        ...payosOrder,
         status: 'PAID',
         paymentStatus: 'PAID',
       },
@@ -118,7 +262,7 @@ describe('CheckoutModal', () => {
       loyaltyPointsBalance: 17,
     };
 
-    (api.createOrder as jest.Mock).mockResolvedValueOnce(pendingOrder);
+    (api.createOrder as jest.Mock).mockResolvedValueOnce(payosOrder);
     (api.createPayosPayment as jest.Mock).mockResolvedValueOnce(payosSession);
     (api.syncPayosPayment as jest.Mock).mockResolvedValueOnce({
       paid: true,
@@ -136,11 +280,7 @@ describe('CheckoutModal', () => {
       />
     );
 
-    expect(screen.getByText(/Americano Đá Tươi Mát/i)).toBeInTheDocument();
-    expect(screen.getByText(/Chuyển khoản nhanh VietQR/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Mô phỏng thanh toán thất bại/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Idempotency-Key:/i)).not.toBeInTheDocument();
-
+    fireEvent.click(screen.getByLabelText(/Chuyển khoản nhanh VietQR/i));
     fireEvent.click(screen.getByRole('button', { name: /Tạo mã QR thanh toán/i }));
 
     await waitFor(() => {
@@ -148,14 +288,6 @@ describe('CheckoutModal', () => {
         'jwt-token',
         expect.objectContaining({
           paymentMethod: 'PAYOS_VIETQR',
-          items: [
-            expect.objectContaining({
-              productId: 'prod-1',
-              sizeId: 'size-s',
-              sizeCode: 'S',
-              quantity: 2,
-            }),
-          ],
         })
       );
     });
@@ -171,8 +303,6 @@ describe('CheckoutModal', () => {
     });
 
     expect(await screen.findByText(/NGUYEN TAN PHAT/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Tôi đã chuyển khoản/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Mở trang thanh toán/i })).not.toBeInTheDocument();
 
     await waitFor(
       () => {
@@ -183,13 +313,14 @@ describe('CheckoutModal', () => {
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('retries existing order from history via PayOS without recreating order or clearing cart', async () => {
+  it('retries existing PAYOS_VIETQR order from history without recreating order or clearing cart', async () => {
     const onClose = jest.fn();
     const onPaymentSuccess = jest.fn();
     const retryOrder: OrderRecord = {
       ...pendingOrder,
       id: 'history-order-99',
       orderNumber: '#889900',
+      paymentMethod: 'PAYOS_VIETQR',
       status: 'PAYMENT_FAILED',
       paymentStatus: 'FAILED',
     };
@@ -243,8 +374,6 @@ describe('CheckoutModal', () => {
     fireEvent.click(screen.getByRole('button', { name: /Thử thanh toán lại/i }));
 
     expect(await screen.findByText(/NGUYEN TAN PHAT/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Tôi đã chuyển khoản/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Mở trang thanh toán/i })).not.toBeInTheDocument();
 
     await waitFor(
       () => {

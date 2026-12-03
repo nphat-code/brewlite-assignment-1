@@ -1,7 +1,7 @@
 # 🏃 SPRINT 1 BACKLOG & KẾ HOẠCH TRIỂN KHAI
 
 > **Dự án:** BrewLite — Hệ thống đặt đồ uống không dùng tiền mặt  
-> **Căn cứ đề bài:** Mục 6 (Task 4 – Triển khai Sprint 1) trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_2_GOC.md`](../DE_BAI_ASSIGNMENT_2_GOC.md).  
+> **Căn cứ đề bài:** Mục 2.3 & Mục 8 trong tệp đặc tả gốc [`docs/DE_BAI_ASSIGNMENT_1_GOC.md`](../DE_BAI_ASSIGNMENT_1_GOC.md).  
 > **Sprint Goal:** *"Tạo nền tảng kỹ thuật, tài liệu có kiểm soát phiên bản và một MVP đầu tiên chạy được cho luồng xem menu."*  
 > **Thời gian Sprint 1:** 2 tuần (Học kỳ I Năm học 2026–2027)  
 > **Tổng Story Points cam kết:** 23 SP  

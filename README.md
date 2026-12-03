@@ -37,12 +37,12 @@
 * **Backend:** [NestJS](https://nestjs.com/) (TypeScript, REST API, Modular Architecture, `class-validator`, Passport JWT)
 * **Cơ sở dữ liệu:** PostgreSQL + Prisma ORM
 * **Nghiệp vụ Task 10 (Backend):**
-  * **Order State Machine:** `CREATED` $\rightarrow$ `PENDING_PAYMENT` $\rightarrow$ `PAID` $\rightarrow$ `PREPARING` $\rightarrow$ `READY` $\rightarrow$ `COMPLETED` (kèm `PAYMENT_FAILED`, `CANCELLED` và kiểm tra chuyển trạng thái hợp lệ)
+  * **Order State Machine:** `PENDING` $\rightarrow$ `PAID` $\rightarrow$ `PREPARING` $\rightarrow$ `READY` $\rightarrow$ `COMPLETED` (kèm nhánh `PAYMENT_FAILED`, `CANCELLED` và kiểm tra chuyển trạng thái hợp lệ qua `assertTransition`)
   * **Voucher Validation:** Kiểm tra điều kiện đơn tối thiểu, hạn sử dụng, phần trăm giảm & giới hạn tối đa
   * **Inventory & Concurrency:** Optimistic Locking (`version`) chống overselling khi đặt hàng đồng thời
   * **Idempotent Payment:** Bảo vệ chống thanh toán trùng lặp bằng `Idempotency-Key`
   * **Loyalty Points:** Tích điểm tự động khi thanh toán thành công (`PAID`)
-* **Thanh toán không tiền mặt:** PayOS VietQR tích hợp Webhook xác nhận tự động
+* **Thanh toán không tiền mặt:** Mock Payment (Ví điện tử / Thẻ ngân hàng, hỗ trợ giả lập `PAYMENT_FAILED`) & PayOS VietQR tích hợp Webhook xác nhận tự động
 
 ---
 
@@ -117,15 +117,15 @@ npm run build
 
 ## 📊 Danh mục 10 Tasks Assignment 1 (Thang điểm 10.0)
 
-| Task | Tên hạng mục | Điểm | Trạng thái |
+| Task | Tên hạng mục (theo Mục 8 Đề bài gốc) | Điểm | Trạng thái |
 | :---: | :--- | :---: | :--- |
-| **Task 1** | Khởi tạo Monorepo (`frontend/` Next.js + `backend/` NestJS + PostgreSQL/Prisma) | **1.0** | 🟢 **Đã xong** |
-| **Task 2** | Hiển thị danh sách sản phẩm (Menu đồ uống kèm hình, tên, giá, bộ lọc) | **1.0** | 🟢 **Đã xong** |
-| **Task 3** | Xem chi tiết sản phẩm, chọn Size & Topping, tính giá động | **1.0** | 🟢 **Đã xong** |
-| **Task 4** | Quản lý Giỏ hàng (Thêm/Sửa/Xóa/Cập nhật số lượng, tự tính tổng tiền) | **1.0** | 🟢 **Đã xong** |
-| **Task 5** | Đăng ký / Đăng nhập tài khoản bảo mật JWT & bcrypt | **1.0** | 🟢 **Đã xong** |
-| **Task 6** | Tạo đơn hàng từ giỏ hàng, lưu DB & áp dụng mã Voucher | **1.0** | 🟢 **Đã xong** |
-| **Task 7** | Thanh toán không tiền mặt (PayOS VietQR + Webhook xác nhận tự động) | **1.0** | 🟢 **Đã xong** |
-| **Task 8** | Xác nhận đơn hàng & Lịch sử đơn hàng theo người dùng | **1.0** | 🟢 **Đã xong** |
-| **Task 9** | Đóng gói, tài liệu bàn giao, kiểm thử & triển khai chạy được | **1.0** | 🟢 **Đã xong** |
-| **Task 10** | Nghiệp vụ Backend nâng cao (Order State Machine, Idempotency, Concurrency Stock Lock, Voucher, Loyalty) | **1.0** | 🟢 **Đã xong** |
+| **Task 1** | Khởi tạo dự án và cấu trúc Monorepo (`frontend/` Next.js + `backend/` NestJS, `README`, Git, `.env.example`) | **1.0** | 🟢 **Đã xong** |
+| **Task 2** | API danh sách sản phẩm (`GET /products`, `GET /products/:id`, danh mục, topping từ PostgreSQL/Prisma) | **1.0** | 🟢 **Đã xong** |
+| **Task 3** | Trang Menu (Frontend Next.js gọi `/products`, lưới sản phẩm, bộ lọc, loading/empty/error state) | **1.0** | 🟢 **Đã xong** |
+| **Task 4** | Chi tiết và tùy chọn sản phẩm (chọn Size S/M/L, đa Topping, tính giá động) | **1.0** | 🟢 **Đã xong** |
+| **Task 5** | Giỏ hàng (Cart: thêm/sửa số lượng/xóa, Zustand + `localStorage`, tự tính tổng tiền, badge số lượng) | **1.0** | 🟢 **Đã xong** |
+| **Task 6** | API tạo đơn hàng (`POST /orders`, `class-validator`, tính giá server-side, lưu trạng thái `PENDING`) | **1.0** | 🟢 **Đã xong** |
+| **Task 7** | Đăng ký / Đăng nhập JWT (`POST /auth/register`, `/auth/login`, `bcrypt`, `JwtAuthGuard`) | **1.0** | 🟢 **Đã xong** |
+| **Task 8** | Thanh toán không tiền mặt (`POST /payments` Mock Ví/Thẻ & PayOS VietQR, `PAID` / `PAYMENT_FAILED`) | **1.0** | 🟢 **Đã xong** |
+| **Task 9** | Xác nhận đơn, lịch sử đơn (`GET /orders/me`), `docker-compose` 3 services, `README` & demo E2E | **1.0** | 🟢 **Đã xong** |
+| **Task 10** | Nghiệp vụ Backend (Order State Machine, Idempotency, Concurrency Optimistic Lock, Voucher & Loyalty + Tests `(a)(b)(c)`) | **1.0** | 🟢 **Đã xong** |

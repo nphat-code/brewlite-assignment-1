@@ -321,6 +321,7 @@ describe('Home Page (Sprint 1 + Sprint 2 Cart & Auth Flow)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tiến hành thanh toán/i }));
 
     expect(screen.getByRole('dialog', { name: 'Thanh toán đơn hàng' })).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Chuyển khoản nhanh VietQR/i));
     fireEvent.click(screen.getByRole('button', { name: /Tạo mã QR thanh toán/i }));
 
     expect(await screen.findByText('Đặt hàng thành công', {}, { timeout: 4500 })).toBeInTheDocument();

@@ -54,7 +54,7 @@ xychart-beta
 
 ---
 
-## 3. SPRINT REVIEW & DEMO CHECKLIST (MỤC 11 ASSIGNMENT 1 & MỤC 7.4 ASSIGNMENT 2)
+## 3. SPRINT REVIEW & DEMO CHECKLIST (MỤC 11 ASSIGNMENT 1)
 
 Biên bản nghiệm thu luồng End-to-End tại cuối Sprint 2:
 
@@ -71,7 +71,7 @@ Biên bản nghiệm thu luồng End-to-End tại cuối Sprint 2:
 
 ---
 
-## 4. SPRINT RETROSPECTIVE (MỤC 11 ASSIGNMENT 1 & MỤC 7.4 ASSIGNMENT 2)
+## 4. SPRINT RETROSPECTIVE (MỤC 11 ASSIGNMENT 1)
 
 ### 4.1 Những điểm làm tốt (What went well)
 * **An toàn giao dịch ngay từ thiết kế:** Giá tiền được tính lại hoàn toàn ở phía Backend (`OrdersService`), tồn kho dùng `updateMany` kèm khóa lạc quan `version` trong `prisma.$transaction`, và `Idempotency-Key` được xử lý nhất quán cả ở cấp HTTP Header lẫn DB unique constraint (`payments.idempotencyKey`).
@@ -84,7 +84,7 @@ Biên bản nghiệm thu luồng End-to-End tại cuối Sprint 2:
 * **Chống xóa dữ liệu khi container khởi động lại:** Script `prisma/seed.ts` mặc định xóa dữ liệu cũ để reset môi trường demo. Đã bổ sung biến `SEED_IF_EMPTY=true` trong Docker Compose để chỉ nạp dữ liệu mẫu khi database rỗng, bảo toàn toàn bộ đơn hàng thật khi container restart.
 
 ### 4.3 Kế hoạch hành động & Backlog cho phiên bản v1.1 (Action Items & Next Backlog)
-1. **Triển khai chính thức Production Cloud (Task 5.4):** Cấu hình biến secret trên GitHub Actions (`GHCR`, `DEPLOY_HOOK_URL`, `PRODUCTION_API_URL`) để kích hoạt auto-deploy lên máy chủ AWS EC2 / Render / Vercel và xác nhận URL HTTPS công khai.
+1. **Mở rộng Production Cloud & Giám sát:** Hoàn thiện tự động triển khai CD lên AWS EC2 (`https://nphat-brewlite.duckdns.org`) kèm cảnh báo sức khỏe dịch vụ.
 2. **Mở rộng Barista Kitchen Display System (KDS — `FR-12` nâng cao):** Bổ sung giao diện cho nhân viên quầy cập nhật thời gian thực `PAID -> PREPARING -> READY -> COMPLETED` qua WebSocket / SSE.
 3. **Playwright Cross-Browser E2E:** Mở rộng thêm kiểm thử trình duyệt thật trên Chromium/WebKit đối với luồng PWA offline và responsive 375px.
 
