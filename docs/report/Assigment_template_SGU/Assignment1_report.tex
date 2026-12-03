@@ -153,7 +153,7 @@ Hệ thống xác định 6 nhóm bên liên quan (Stakeholders) theo đặc t�
 \subsection{Áp dụng quy trình Agile Scrum}
 Dự án áp dụng đầy đủ các thành phần cốt lõi của Agile Scrum:
 \begin{itemize}
-  \item \textbf{Tạo phẩm (Artifacts):} Product Backlog quản lý toàn bộ 10 Tasks (\texttt{docs/sprint/product-backlog.md}), Sprint Backlog cho từng vòng lặp (\texttt{sprint-1-backlog.md}, \texttt{sprint-2-backlog.md}) và Increment chạy được sau mỗi Sprint.
+  \item \textbf{Tạo phẩm (Artifacts):} Product Backlog quản lý toàn bộ 10 Tasks (\nolinkurl{docs/sprint/product-backlog.md}), Sprint Backlog cho từng vòng lặp (\nolinkurl{sprint-1-backlog.md}, \nolinkurl{sprint-2-backlog.md}) và Increment chạy được sau mỗi Sprint.
   \item \textbf{Sự kiện (Events):} Sprint Planning, cập nhật tiến độ hằng ngày theo biểu đồ Burndown, Sprint Review nghiệm thu luồng End-to-End và Sprint Retrospective rút kinh nghiệm cải tiến.
   \item \textbf{Phân bổ Sprint thực tế:}
     \begin{itemize}
@@ -222,7 +222,10 @@ Tổng cam kết Sprint 2 là \textbf{33 Story Points} trong 10 ngày làm việ
 
 \subsection{Luồng nghiệp vụ từ chọn sản phẩm đến thanh toán}
 Luồng nghiệp vụ chính (Happy Path) của BrewLite MVP:
-$$\text{Mở app} \rightarrow \text{Xem menu} \rightarrow \text{Chọn Size/Topping} \rightarrow \text{Giỏ hàng} \rightarrow \text{Đăng nhập JWT} \rightarrow \text{Thanh toán} \rightarrow \text{Xác nhận đơn}$$
+\begin{center}
+  Mở app $\rightarrow$ Xem menu $\rightarrow$ Chọn Size/Topping $\rightarrow$ Giỏ hàng \\
+  $\rightarrow$ Đăng nhập JWT $\rightarrow$ Thanh toán $\rightarrow$ Xác nhận đơn
+\end{center}
 Khi thanh toán gặp lỗi, đơn chuyển sang trạng thái \texttt{PAYMENT\_FAILED}, giỏ hàng được giữ nguyên để khách hàng thử lại mà không cần chọn lại từ đầu.
 
 \subsection{Kiến trúc công nghệ và 5 màn hình MVP cốt lõi}
